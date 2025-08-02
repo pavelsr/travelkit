@@ -1,0 +1,56 @@
+[project]
+name = "travelkit"
+version = "0.1.0"
+description = "Python-библиотека с определениями TravelTask и TravelPoint"
+authors = [
+    { name = "Pavel Serikov", email = "algion@proton.me" }
+]
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["travel", "task", "point", "location"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent"
+]
+
+[project.urls]
+Homepage = "https://github.com/pavelsr/travelkit"
+Repository = "https://github.com/ypavelsr/travelkit"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.4.1"
+pytest-mock = "^3.14.1"
+pytest-cov = "^6.2.1"
+flake8 = "^7.3.0"
+pylint = "^3.3.7"
+mypy = "^1.17.1"
+black = "^25.1.0"
+tox = "^4.28.4"
+pyroma = "^5.0"
+
+
+
+[tool.poetry.group.autofill.dependencies]
+countrynames = "^1.16.10"
+flagz = "^1.2.2"
+
+[tool.poetry.dependencies]
+python-dateutil = "^2.9.0.post0"
+
+
+[tool.black]
+line-length = 88
+
+[tool.isort]
+line_length = 88
+
+[tool.flake8]
+max-line-length = 88
