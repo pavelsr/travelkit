@@ -184,10 +184,27 @@ class Query:
         with Path(file_path).open("w", encoding="utf-8") as f:
             f.write(content)
 
+    """
+    Converts the query into an iterable of Segment objects.
+
+    This method generates Segment objects by combining all possible combinations of:
+    - origins
+    - destinations
+    - dates
+    - transport_types (or None if transport_types is empty)
+
+    Yields:
+        Segment: A segment object for each combination of origin, destination, date and transport type.
+
+    Returns:
+        iter: An empty iterator if any of dates, origins or destinations is empty.
+    """
+
     def as_segments(self):
         if not self.dates or not self.origins or not self.destinations:
             return iter([])
 
+        from travelkit.segment import Segment
         for origin in self.origins:
             for destination in self.destinations:
                 for date in self.dates:

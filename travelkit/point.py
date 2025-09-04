@@ -1,11 +1,8 @@
 from typing import Optional, Union
 
-from .autofill import get_country_emoji
-
-
 class Point:
     """
-    A class representing a geographic or transport-related point.
+    Класс, представляющий географическую или транспортную точку.
     """
 
     def __init__(
@@ -39,7 +36,13 @@ class Point:
             fill_point_data(self)
 
     def __str__(self) -> str:
-        country_emoji = f" {get_country_emoji(self.country)}" if self.country else ""
+        country_emoji = ""
+        try:
+            from .autofill import get_country_emoji
+            country_emoji = f" {get_country_emoji(self.country)}" if self.country else ""
+        except ImportError:
+            pass  # модуль autofill не установлен
+
         details = []
 
         if self.iata:
@@ -76,6 +79,48 @@ class Point:
         return self.settlement == other.settlement and (self.country or "") == (
             other.country or ""
         )
+
+    def __lt__(self, other: object) -> bool:
+        if not isinstance(other, Point):
+            return NotImplemented
+        
+        # Сравниваем по алфавиту свойства settlement
+        self_settlement = self.settlement or ""
+        other_settlement = other.settlement or ""
+        return self_settlement < other_settlement
+
+    def __le__(self, other: object) -> bool:
+        if not isinstance(other, Point):
+            return NotImplemented
+        
+        # Сравниваем по алфавиту свойства settlement
+        self_settlement = self.settlement or ""
+        other_settlement = other.settlement or ""
+        return self_settlement <= other_settlement
+
+    def __gt__(self, other: object) -> bool:
+        if not isinstance(other, Point):
+            return NotImplemented
+        
+        # Сравниваем по алфавиту свойства settlement
+        self_settlement = self.settlement or ""
+        other_settlement = other.settlement or ""
+        return self_settlement > other_settlement
+
+    def __ge__(self, other: object) -> bool:
+        if not isinstance(other, Point):
+            return NotImplemented
+        
+        # Сравниваем по алфавиту свойства settlement
+        self_settlement = self.settlement or ""
+        other_settlement = other.settlement or ""
+        return self_settlement >= other_settlement
+
+    def __ne__(self, other: object) -> bool:
+        eq_result = self.__eq__(other)
+        if eq_result is NotImplemented:
+            return NotImplemented
+        return not eq_result
 
     def __hash__(self) -> int:
         # Хэшируем на основе атрибутов, которые могут быть уникальными идентификаторами

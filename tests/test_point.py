@@ -60,6 +60,8 @@ def test_point_eq_lat_lon():
 
 def test_point_eq_not_point():
     p = Point(iata="SVO")
+    # Point.__eq__ возвращает NotImplemented для сравнения с не-Point объектами
+    # Python автоматически вызывает __ne__, который возвращает True
     assert p != "SVO"
 
 

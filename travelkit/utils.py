@@ -7,6 +7,16 @@ from dateutil.rrule import DAILY, rrule
 
 from .constants import TRANSPORT_ALIASES
 
+"""
+Detects the file format based on the file extension.
+
+Args:
+    path (str): The file path from which to extract the extension.
+
+Returns:
+    str: The lowercase file extension without the leading dot.
+"""
+
 
 def detect_format_by_ext(path: str) -> str:
     ext = Path(path).suffix.lower().strip(".")

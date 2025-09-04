@@ -29,7 +29,7 @@ coverage:
 	poetry run pytest --cov=travelkit tests/
 
 docs:
-	cd docs && make html
+	poetry run sphinx-build -b html docs/source docs/build
 
 tox:
 	poetry run tox

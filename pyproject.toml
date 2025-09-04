@@ -35,15 +35,21 @@ mypy = "^1.17.1"
 black = "^25.1.0"
 tox = "^4.28.4"
 pyroma = "^5.0"
+sphinx = "<8"
+sphinx-rtd-theme = "^3.0.2"
+sphinx-autodoc-typehints = "<3"
+myst-parser = "^4.0.1"
 
 
 
 [tool.poetry.group.autofill.dependencies]
-countrynames = "^1.16.10"
 flagz = "^1.2.2"
+countrynames = "^1.16.10"
 
 [tool.poetry.dependencies]
 python-dateutil = "^2.9.0.post0"
+pyicu = "^2.15.2"
+pyyaml = "^6.0.2"
 
 
 [tool.black]
