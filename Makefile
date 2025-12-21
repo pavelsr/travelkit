@@ -1,6 +1,6 @@
 # Makefile для travelkit
 
-.PHONY: test lint format coverage docs tox pyroma help
+.PHONY: test lint format coverage docs tox pyroma build dist clean help
 
 help:
 	@echo "Available targets:"
@@ -11,6 +11,9 @@ help:
 	@echo "  docs      - Generate documentation using Sphinx"
 	@echo "  tox       - Run tests via tox"
 	@echo "  pyroma    - Check package quality using pyroma"
+	@echo "  build     - Build distribution packages using poetry"
+	@echo "  dist      - Build and show distribution info"
+	@echo "  clean     - Clean build artifacts"
 	@echo "  help      - Show this help message"
 
 test:
@@ -36,3 +39,21 @@ tox:
 
 pyroma:
 	poetry run pyroma .
+
+build:
+	poetry build
+
+dist: build
+	@echo "Distribution packages created:"
+	@ls -la dist/
+
+clean:
+	rm -rf build/
+	rm -rf dist/
+	rm -rf *.egg-info/
+	rm -rf travelkit.egg-info/
+	rm -rf __pycache__/
+	rm -rf travelkit/__pycache__/
+	rm -rf travelkit/io/__pycache__/
+	rm -rf travelkit/io/query/__pycache__/
+	rm -rf tests/__pycache__/

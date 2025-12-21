@@ -1,0 +1,14 @@
+# Requirements for building documentation
+# Generated from pyproject.toml dev dependencies
+
+# Sphinx and extensions
+sphinx<8
+sphinx-rtd-theme>=3.0.2
+sphinx-autodoc-typehints<3
+myst-parser>=4.0.1
+
+# Project dependencies (needed for autodoc)
+python-dateutil>=2.9.0.post0
+pyicu>=2.15.2
+pyyaml>=6.0.2
+
